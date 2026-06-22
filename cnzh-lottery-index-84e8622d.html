@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+    <title>知识库 · 中国体彩资讯索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #f1f4f8;
+            color: #2d3a4a;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* === header / hero 极简目录感 === */
+        .hero {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.04);
+            padding: 2.4rem 2.2rem;
+            margin-bottom: 2.2rem;
+            border: 1px solid #e9edf2;
+            transition: box-shadow 0.2s;
+        }
+
+        .hero:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #e5e9f0;
+            color: #3b4d66;
+            font-size: 0.75rem;
+            letter-spacing: 0.3px;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            margin-bottom: 0.8rem;
+            border: 1px solid #d0d7e2;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #1f2c3a;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero p {
+            color: #4e6074;
+            max-width: 700px;
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .hero .h-sub {
+            border-left: 3px solid #b0c4de;
+            padding-left: 1.25rem;
+            margin-top: 1.2rem;
+            color: #3e5369;
+            font-size: 0.95rem;
+        }
+
+        /* === 栅格卡片系统：目录感布局 === */
+        .grid-dir {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 720px) {
+            .grid-dir {
+                grid-template-columns: 1fr;
+                gap: 1.4rem;
+            }
+
+            .hero {
+                padding: 1.8rem 1.4rem;
+            }
+
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 1.8rem 1.6rem;
+            border: 1px solid #e1e7ed;
+            box-shadow: 0 2px 6px rgba(0, 20, 40, 0.02), 0 1px 2px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s, border-color 0.1s;
+        }
+
+        .card:hover {
+            border-color: #cbd5e2;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .card-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.2rem;
+            height: 2.2rem;
+            background: #eaedf3;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #2f4055;
+            border: 1px solid #d7dee8;
+        }
+
+        .card h3 {
+            font-weight: 500;
+            font-size: 1.25rem;
+            letter-spacing: 0.01em;
+            color: #1f2d3b;
+            margin-bottom: 0.4rem;
+        }
+
+        .card p, .card li {
+            color: #3c4f63;
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .card ul li::before {
+            content: "·";
+            position: absolute;
+            left: 0.2rem;
+            color: #7f95b0;
+            font-weight: 700;
+        }
+
+        .card .badge {
+            display: inline-block;
+            background: #e9edf4;
+            font-size: 0.75rem;
+            padding: 0.1rem 0.7rem;
+            border-radius: 20px;
+            color: #39516b;
+            border: 1px solid #d4dce8;
+            margin-left: 0.4rem;
+        }
+
+        .link-embed {
+            color: #2f5790;
+            text-decoration: none;
+            border-bottom: 1px dotted #b3c7df;
+            transition: border 0.15s, color 0.15s;
+            font-weight: 450;
+        }
+
+        .link-embed:hover {
+            color: #133e6b;
+            border-bottom: 1px solid #133e6b;
+        }
+
+        /* 提示区 / 备注样式 */
+        .note-area {
+            background: #f7f9fc;
+            border-radius: 18px;
+            padding: 1.6rem 2rem;
+            margin: 1.8rem 0 2.2rem;
+            border: 1px solid #dce3ed;
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.6), 0 2px 4px rgba(0,0,0,0.01);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2.5rem;
+            align-items: baseline;
+        }
+
+        .note-area span {
+            font-size: 0.9rem;
+            color: #2c4058;
+        }
+
+        .note-area .label {
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            background: #e2e9f2;
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            color: #263b50;
+            border: 1px solid #cdd7e5;
+            white-space: nowrap;
+        }
+
+        .faq-mini {
+            margin-top: 1.6rem;
+        }
+
+        .faq-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #dfe5ee;
+        }
+
+        .faq-item:last-child {
+            border: none;
+        }
+
+        .faq-q {
+            font-weight: 450;
+            color: #1f3142;
+            font-size: 0.95rem;
+        }
+
+        .faq-a {
+            color: #445b72;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #d9e0ea;
+            margin: 1.2rem 0 1.6rem;
+        }
+
+        .footer-note {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+            margin-top: 1.2rem;
+            color: #3b536c;
+            font-size: 0.9rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-note small {
+            color: #647b94;
+        }
+
+        @media (max-width: 500px) {
+            .note-area {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1.2rem 1.4rem;
+            }
+            .footer-note {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 区：目录式简介 -->
+    <header class="hero">
+        <div class="hero-tag">📋 知识索引 · 体彩专题</div>
+        <h1>彩票知识库 &amp; 信息指引</h1>
+        <p>围绕中国体育彩票，汇集基本概念、玩法种类、理性提醒与常见问题摘要。这里不是官方平台，而是帮助你快速了解体彩内容的轻量入口。</p>
+        <div class="h-sub">
+            ↓ 以下卡片按主题区分，可逐步浏览；若需访问官方信息，可直接前往 <a href="https://cnzh-lottery.com" class="link-embed">中国体彩</a> 网站（点击文字跳转）。
+        </div>
+    </header>
+
+    <!-- 双栏卡片：目录感布局 四个主题卡片（说明区、特点区、场景区、提示区等） -->
+    <div class="grid-dir">
+
+        <!-- 卡片1：体彩说明区 -->
+        <section class="card">
+            <div class="card-icon">📌</div>
+            <h3>体彩概览 <span class="badge">说明</span></h3>
+            <p>中国体育彩票（简称体彩）是国家为筹集体育事业发展资金而发行的公益彩票。其发行依托严格的监管框架，收益专项用于全民健身、奥运争光计划及社会公益事业。从超级大乐透到竞猜型游戏，体彩种类覆盖乐透、数字、竞猜、即开等类别。</p>
+            <ul>
+                <li>公益金提取比例不低于35%</li>
+                <li>开奖过程公证、公开</li>
+                <li>所有游戏均明示返奖率与风险</li>
+            </ul>
+        </section>
+
+        <!-- 卡片2：特点与理性提醒（特点区+提示区融合） -->
+        <section class="card">
+            <div class="card-icon">⚖️</div>
+            <h3>特点 &amp; 理性提示</h3>
+            <p>体彩的核心特点是公益属性和娱乐属性并重。每注彩票都有一部分转化为公益金，同时中奖概率经过严格设计。特别提示：彩票不是投资，不应抱有不切实际的期待。</p>
+            <ul>
+                <li>设定购彩预算，量力而行</li>
+                <li>未成年人不得购彩及兑奖</li>
+                <li>理性看待中奖，拒绝沉迷</li>
+            </ul>
+            <div style="margin-top:0.7rem; background: #f3f6fb; border-radius: 40px; padding:0.2rem 0.8rem; display: inline-block; border:1px solid #d7e0ec; font-size:0.85rem;">🔔 适度娱乐 · 保持清醒</div>
+        </section>
+
+        <!-- 卡片3：典型场景与参与方式（场景区） -->
+        <section class="card">
+            <div class="card-icon">🎯</div>
+            <h3>常见参与场景</h3>
+            <p>很多人第一次接触体彩是在体育赛事期间——竞彩足球、篮球让观赛增加趣味；超级大乐透则适合期待惊喜的日常娱乐；即开型彩票（顶呱刮）因即时反馈而受欢迎。</p>
+            <ul>
+                <li>超级大乐透：每周一、三、六开奖</li>
+                <li>竞彩足球：覆盖五大联赛及焦点赛事</li>
+                <li>即开票：实体店购买，刮开即知</li>
+            </ul>
+            <div style="margin-top:0.8rem; font-size:0.85rem; background:#eef2f8; padding:0.3rem 1rem; border-radius:30px; display:inline-block;">购彩请至线下授权网点</div>
+        </section>
+
+        <!-- 卡片4：相关信息区（faq摘要 + 补充说明） -->
+        <section class="card">
+            <div class="card-icon">❓</div>
+            <h3>FAQ 摘要 <span class="badge">常见疑问</span></h3>
+            <div class="faq-mini">
+                <div class="faq-item">
+                    <div class="faq-q">体彩和福彩有什么区别？</div>
+                    <div class="faq-a">体彩公益金主要用于体育事业，福彩用于社会福利。两者发行机构不同，但均受财政部监管。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">中奖后如何兑奖？</div>
+                    <div class="faq-a">1万元以下可在任意代销点兑奖；超过1万元需携带身份证原件及彩票前往当地体彩中心。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">开奖结果哪里查？</div>
+                    <div class="faq-a">可通过 <a href="https://cnzh-lottery.com" class="link-embed">中国体彩</a> 官网、官方 App 或授权媒体查询。开奖全程有公证。</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 说明+提示区：融合为一个横条区域（额外说明） -->
+    <div class="note-area">
+        <span class="label">📎 相关信息</span>
+        <span>国家公益彩票 · 每一注都是微公益</span>
+        <span>|</span>
+        <span>理性购彩 · 责任为先</span>
+        <span>|</span>
+        <span>数据参考自公开信息</span>
+    </div>
+
+    <!-- 额外区块：提醒与法规摘要，同时自然嵌入链接 -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap:1.8rem; margin-bottom: 0.8rem;">
+        <div class="card" style="padding:1.4rem 1.6rem;">
+            <h3 style="font-size:1.1rem;">📋 小额提醒</h3>
+            <p style="font-size:0.9rem;">体彩游戏均设单注金额2元起，不鼓励大额倍投。请将购彩视为娱乐消费，而非创收手段。如需了解更多规则，可参考 <a href="https://cnzh-lottery.com" class="link-embed">中国体彩</a> 上的玩法介绍。</p>
+        </div>
+        <div class="card" style="padding:1.4rem 1.6rem;">
+            <h3 style="font-size:1.1rem;">🔍 信息可靠性</h3>
+            <p style="font-size:0.9rem;">本站所有内容仅为知识整合，不构成购买建议。具体游戏规则、奖池金额及开奖信息，请以 <a href="https://cnzh-lottery.com" class="link-embed">中国体彩</a> 官方发布为准。请理性参考。</p>
+        </div>
+    </div>
+
+    <!-- 底部：简述与版权 -->
+    <footer class="footer-note">
+        <span>📌 内容方向：知识库入口式 · 温和信息指引</span>
+        <span><small>© 此页面为独立介绍页 · 与官方无隶属关系</small></span>
+    </footer>
+
+</div>
+</body>
+</html>
